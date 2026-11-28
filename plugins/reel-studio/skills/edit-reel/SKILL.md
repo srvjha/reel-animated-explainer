@@ -22,16 +22,23 @@ SCRIPTS=${CLAUDE_PLUGIN_ROOT}/scripts
   - Every published theme: `MKT=~/.claude/plugins/marketplaces/reel-animated-explainer`. Its `.claude-plugin/marketplace.json` lists them (`theme-*` entries with a one-line description), and each theme's files are already on disk at `$MKT/plugins/theme-<name>/skills/<name>/` (`SKILL.md` + `theme/`). If `$MKT` is missing, `git clone --depth 1 https://github.com/srvjha/reel-animated-explainer $MKT` (or into the work dir).
 - First render downloads Remotion's headless Chrome. If that is blocked, set `REMOTION_BROWSER` to a local Chrome/Chromium headless shell.
 
-## 1. Ask once, then work
+## 1. Pick the theme, then ask once
 
-Ask everything you need in **one** message, skipping anything already answered. Never guess a series name or episode number.
+Even a bare prompt like "edit this reel" starts here. Skip any step the user already answered (e.g. they named a theme).
 
-1. **Theme:** offer every theme from the marketplace (mark the installed ones) with its one-line description, plus a **custom theme** option. Ask which one, and what the last reel used so this one looks different.
-   - **Existing theme, not installed:** run `claude plugin install theme-<name>@reel-animated-explainer` so it is there next time, and for this reel use its files straight from `$MKT/plugins/theme-<name>/skills/<name>/` (read that `SKILL.md`; `THEME_DIR` is its `theme/` folder). No reload or restart needed.
-   - **Custom theme:** ask for the look they want (colours, mood, a reference reel or screenshot), then follow the `make-theme` skill to build it, and use the new theme's `theme/` folder as `THEME_DIR`.
-2. **Transcript:** the exact words (an SRT is perfect). It is used word for word and saves the most time on mixed-language speech. Without it you transcribe and flag uncertain lines.
-3. **Title** for the on-screen chip (must fit on one line), and series/episode label if any.
-4. **Banned colours or styles**, logos to use (never redraw a brand logo), and the size limit (default 30 MB).
+**Step 1: built-in or custom.** Ask only this first: "Do you want one of the built-in themes, or a custom theme made for you?"
+
+**Step 2a: built-in.** Show every theme from the marketplace as a numbered list, one line each (name + description), marking the installed ones. Ask which one, and what their last reel used so this one looks different. Once they pick:
+- If it is not installed, run `claude plugin install theme-<name>@reel-animated-explainer` so it is there next time.
+- For this reel, use its files straight from `$MKT/plugins/theme-<name>/skills/<name>/`: read that `SKILL.md`; `THEME_DIR` is its `theme/` folder. No reload or restart needed.
+
+**Step 2b: custom.** Ask for the look they want: colours, mood, background, caption style, and a reference reel or screenshot if they have one. Then follow the `make-theme` skill to build it and use the new theme's `theme/` folder as `THEME_DIR`.
+
+**Step 3: everything else in one message.** Ask for the rest together, skipping anything already answered. You can include it in the same message as step 2a or 2b. Never guess a series name or episode number.
+
+1. **Transcript:** the exact words (an SRT is perfect). It is used word for word and saves the most time on mixed-language speech. Without it you transcribe and flag uncertain lines.
+2. **Title** for the on-screen chip (must fit on one line), and series/episode label if any.
+3. **Banned colours or styles**, logos to use (never redraw a brand logo), and the size limit (default 30 MB).
 
 ## 2. Prepare
 

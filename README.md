@@ -59,9 +59,9 @@ Run `/reload-plugins` (or restart Claude Code), then edit a reel:
 /reel-studio:edit-reel ./my-video.mp4
 ```
 
-You can also attach a video and say "edit this reel". Claude asks once for the theme, your transcript, the on-screen title and any colours to avoid, then does the rest.
+You can also attach a video and say "edit this reel". Claude asks for the theme, your transcript, the on-screen title and any colours to avoid, then does the rest.
 
-You don't need to install themes up front. Claude shows all 27 themes plus a **custom theme** option. Pick an existing one and Claude installs it for you; pick custom and Claude builds a new theme from the look you describe. To install themes yourself, use `/plugin install theme-<name>@reel-animated-explainer` (full list [below](#themes)).
+You don't need to install themes up front. Claude first asks whether you want a **built-in theme** or a **custom theme**. Choose built-in and it lists all 27 to pick from, then installs your pick. Choose custom and it asks what look you want (colours, mood, caption style, a reference) and builds a new theme for you. To install themes yourself, use `/plugin install theme-<name>@reel-animated-explainer` (full list [below](#themes)).
 
 ### B. Use the skill on its own
 

@@ -17,15 +17,18 @@ SCRIPTS=${CLAUDE_PLUGIN_ROOT}/scripts
 ## 0. Check the setup (once per machine)
 
 - `node -v` (18+), `ffmpeg -version`, `python3 -c "import numpy, pywhispercpp"`. If pywhispercpp is missing: `pip install pywhispercpp numpy`.
-- **Find the themes.** Installed themes are skills whose description starts with "Reel theme:". If none are installed, stop and tell the user:
-  `/plugin install theme-yellow-ticker@reel-animated-explainer` (or `theme-lime-bento`, `theme-cream-passport`), then `/reload-plugins`.
+- **Find the themes.** Never stop because no theme is installed. Two sources:
+  - Installed themes: skills whose description starts with "Reel theme:".
+  - Every published theme: `MKT=~/.claude/plugins/marketplaces/reel-animated-explainer`. Its `.claude-plugin/marketplace.json` lists them (`theme-*` entries with a one-line description), and each theme's files are already on disk at `$MKT/plugins/theme-<name>/skills/<name>/` (`SKILL.md` + `theme/`). If `$MKT` is missing, `git clone --depth 1 https://github.com/srvjha/reel-animated-explainer $MKT` (or into the work dir).
 - First render downloads Remotion's headless Chrome. If that is blocked, set `REMOTION_BROWSER` to a local Chrome/Chromium headless shell.
 
 ## 1. Ask once, then work
 
 Ask everything you need in **one** message, skipping anything already answered. Never guess a series name or episode number.
 
-1. **Theme:** list the installed themes with a one-line description each. Ask which one, and what the last reel used so this one looks different.
+1. **Theme:** offer every theme from the marketplace (mark the installed ones) with its one-line description, plus a **custom theme** option. Ask which one, and what the last reel used so this one looks different.
+   - **Existing theme, not installed:** run `claude plugin install theme-<name>@reel-animated-explainer` so it is there next time, and for this reel use its files straight from `$MKT/plugins/theme-<name>/skills/<name>/` (read that `SKILL.md`; `THEME_DIR` is its `theme/` folder). No reload or restart needed.
+   - **Custom theme:** ask for the look they want (colours, mood, a reference reel or screenshot), then follow the `make-theme` skill to build it, and use the new theme's `theme/` folder as `THEME_DIR`.
 2. **Transcript:** the exact words (an SRT is perfect). It is used word for word and saves the most time on mixed-language speech. Without it you transcribe and flag uncertain lines.
 3. **Title** for the on-screen chip (must fit on one line), and series/episode label if any.
 4. **Banned colours or styles**, logos to use (never redraw a brand logo), and the size limit (default 30 MB).

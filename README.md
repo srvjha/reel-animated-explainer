@@ -65,7 +65,7 @@ You don't need to install themes up front. Claude first asks whether you want a 
 
 ### B. Use the skill on its own
 
-The house-style playbook is a single file: [`plugins/reel-studio/skills/reel-animated-explainer/SKILL.md`](plugins/reel-studio/skills/reel-animated-explainer/SKILL.md). It tells an agent how to build the edit (timing, layouts, captions, music levels, screenshots, final checks) and points it at this repo for themes and scripts.
+The house-style playbook is a single file: [`skill/reel-animated-explainer/SKILL.md`](skill/reel-animated-explainer/SKILL.md). It tells an agent how to build the edit (timing, layouts, captions, music levels, screenshots, final checks) and points it at this repo for themes and scripts.
 
 **Claude.ai / Claude Desktop:** download the `reel-animated-explainer` folder, zip it, and upload it under *Settings > Capabilities > Skills*. Turn on code execution.
 
@@ -73,7 +73,7 @@ The house-style playbook is a single file: [`plugins/reel-studio/skills/reel-ani
 
 ```bash
 mkdir -p ~/.claude/skills/reel-animated-explainer
-curl -L https://raw.githubusercontent.com/srvjha/reel-animated-explainer/main/plugins/reel-studio/skills/reel-animated-explainer/SKILL.md \
+curl -L https://raw.githubusercontent.com/srvjha/reel-animated-explainer/main/skill/reel-animated-explainer/SKILL.md \
   -o ~/.claude/skills/reel-animated-explainer/SKILL.md
 ```
 
@@ -146,11 +146,11 @@ Or read [`plugins/reel-studio/skills/make-theme/SKILL.md`](plugins/reel-studio/s
 
 ```
 .claude-plugin/marketplace.json     marketplace: engine + all themes
+skill/reel-animated-explainer/      standalone skill for any agent (not loaded by the plugin)
 plugins/
   reel-studio/                      engine
     skills/edit-reel/               /edit-reel: the full pipeline
     skills/make-theme/              /make-theme: build a new theme
-    skills/reel-animated-explainer/ standalone house-style skill (use anywhere)
     engine/template/                Remotion project template
     scripts/                        prepare, asr, align, build_data, mix_audio, render
   theme-<name>/skills/<name>/       SKILL.md + theme/{kit.tsx, sound.py, theme.json, example/}

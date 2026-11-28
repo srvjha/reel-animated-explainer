@@ -1,6 +1,6 @@
 ---
 name: edit-reel
-description: Edit a vertical talking-head video (Instagram reel, Short, TikTok) into an animated explainer with Remotion, using an installed reel theme. Use when someone gives you a raw reel video to edit, caption or animate.
+description: Edit a vertical talking-head video (Instagram reel, Short, TikTok) into an animated explainer with Remotion, in a built-in or custom theme. Use whenever someone gives you a raw reel video and asks to edit, caption or animate it, including a bare "edit this reel".
 argument-hint: <path-to-video>
 ---
 
@@ -24,7 +24,7 @@ SCRIPTS=${CLAUDE_PLUGIN_ROOT}/scripts
 
 ## 1. Pick the theme, then ask once
 
-Even a bare prompt like "edit this reel" starts here. Skip any step the user already answered (e.g. they named a theme).
+Even a bare prompt like "edit this reel" starts here, and the theme question is required: ask it before any processing (probing, transcribing, installing), even in auto or bypass mode. Never pick a theme or a default look yourself. Skip any step the user already answered (e.g. they named a theme).
 
 **Step 1: built-in or custom.** Ask only this first: "Do you want one of the built-in themes, or a custom theme made for you?"
 

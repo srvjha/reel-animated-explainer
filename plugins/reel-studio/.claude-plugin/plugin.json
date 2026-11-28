@@ -1,6 +1,6 @@
 {
   "name": "reel-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Edit talking-head reels into animated explainers with Remotion: transcription, word-timed captions, scene planning, music and SFX, Instagram-ready export.",
   "author": {"name": "Saurav Jha", "url": "https://srvjha.in"},
   "homepage": "https://github.com/srvjha/reel-animated-explainer",
